@@ -1,0 +1,446 @@
+[gd_scene load_steps=22 format=3 uid="uid://kmm5126efhc1"]
+
+[ext_resource type="Script" path="res://core/Main.cs" id="1_ig20j"]
+[ext_resource type="Script" path="res://core/NetworkManager.cs" id="2_gi6fg"]
+[ext_resource type="PackedScene" uid="uid://cbf3gpuk88g03" path="res://core/World.tscn" id="3_ptygb"]
+[ext_resource type="Script" path="res://core/UI.cs" id="4_jc6me"]
+[ext_resource type="Script" path="res://core/VersionLabel.cs" id="5_fu8ap"]
+[ext_resource type="Texture2D" uid="uid://pxexgx6n7n7a" path="res://assets/sunabaLogoWhite.png" id="6_q0jy5"]
+[ext_resource type="Texture2D" uid="uid://nt1rysofe2eh" path="res://assets/sbgirl2.png" id="8_8u70e"]
+[ext_resource type="Texture2D" uid="uid://ckkej6m32knbr" path="res://assets/bg2.png" id="8_pg1aa"]
+[ext_resource type="Texture2D" uid="uid://cralqs2d4nvhx" path="res://assets/ui/tango/32x32/actions/media-playback-start.png" id="9_bjejk"]
+[ext_resource type="Texture2D" uid="uid://dp86j66212ned" path="res://assets/ui/tango/32x32/status/network-offline.png" id="9_grui2"]
+[ext_resource type="PackedScene" uid="uid://du621tdl15o4v" path="res://core/NewRoom.tscn" id="9_lb0pj"]
+[ext_resource type="AudioStream" uid="uid://dxg17qdup01qe" path="res://music/ImpactAllegretto.ogg" id="9_mb52i"]
+[ext_resource type="Script" path="res://core/ConnectDialog.cs" id="9_y4502"]
+[ext_resource type="Texture2D" uid="uid://ysohvdxrccnq" path="res://assets/ui/tango/32x32/apps/preferences-desktop-theme.png" id="10_qqi1s"]
+[ext_resource type="PackedScene" uid="uid://yy6p84r16yur" path="res://core/connect.tscn" id="10_sl8b6"]
+[ext_resource type="Script" path="res://core/BackgroundMusic.cs" id="10_tt1q6"]
+[ext_resource type="PackedScene" uid="uid://3csr62nc6ajl" path="res://core/SettingsDialog.tscn" id="11_aiwch"]
+[ext_resource type="Texture2D" uid="uid://h3h33hdtenhj" path="res://assets/ui/tango/32x32/categories/applications-system.png" id="11_kfdd1"]
+[ext_resource type="PackedScene" uid="uid://cbpb3x1xtj73g" path="res://Godime/src/main.tscn" id="12_1y7j4"]
+[ext_resource type="Texture2D" uid="uid://dl7mhirmlm82b" path="res://assets/ui/tango/32x32/actions/system-log-out.png" id="12_bvo12"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n63q7"]
+bg_color = Color(0, 0, 0, 0.607843)
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ig20j")
+
+[node name="NetworkManager" type="Node" parent="."]
+script = ExtResource("2_gi6fg")
+
+[node name="World" parent="." instance=ExtResource("3_ptygb")]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_jc6me")
+
+[node name="Chatbox" type="RichTextLabel" parent="UI"]
+layout_mode = 1
+offset_left = 11.0
+offset_top = 10.0
+offset_right = 323.0
+offset_bottom = 347.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+scroll_following = true
+
+[node name="PauseMenu" type="Panel" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n63q7")
+
+[node name="Control" type="Control" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/PauseMenu/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/PauseMenu/Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "v0.0.0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_fu8ap")
+
+[node name="TextureRect" type="TextureRect" parent="UI/PauseMenu/Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -441.0
+offset_top = -339.0
+offset_right = 236.0
+offset_bottom = 53.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("8_8u70e")
+expand_mode = 1
+flip_h = true
+
+[node name="Logo" type="TextureRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -67.0
+offset_right = 146.0
+offset_bottom = -33.0
+grow_vertical = 0
+texture = ExtResource("6_q0jy5")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -314.0
+offset_right = 213.0
+offset_bottom = -69.0
+grow_vertical = 0
+alignment = 2
+
+[node name="Button1" type="Button" parent="UI/PauseMenu/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+text = " Resume"
+icon = ExtResource("9_bjejk")
+flat = true
+alignment = 0
+
+[node name="Button2" type="Button" parent="UI/PauseMenu/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+text = " Disconnect"
+icon = ExtResource("9_grui2")
+flat = true
+alignment = 0
+
+[node name="Button5" type="Button" parent="UI/PauseMenu/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+text = " Customize"
+icon = ExtResource("10_qqi1s")
+flat = true
+alignment = 0
+
+[node name="Button3" type="Button" parent="UI/PauseMenu/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+text = " Settings"
+icon = ExtResource("11_kfdd1")
+flat = true
+alignment = 0
+
+[node name="Button4" type="Button" parent="UI/PauseMenu/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+text = " Quit"
+icon = ExtResource("12_bvo12")
+flat = true
+alignment = 0
+
+[node name="MainMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_pg1aa")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Control" type="Control" parent="UI/MainMenu/TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/MainMenu/TextureRect/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/MainMenu/TextureRect/Control/ColorRect"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -1.0
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "v0.0.0.0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_fu8ap")
+
+[node name="TextureRect" type="TextureRect" parent="UI/MainMenu/TextureRect/Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -441.0
+offset_top = -339.0
+offset_right = 236.0
+offset_bottom = 53.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("8_8u70e")
+expand_mode = 1
+flip_h = true
+
+[node name="Logo" type="TextureRect" parent="UI/MainMenu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 31.0
+offset_top = -67.0
+offset_right = 146.0
+offset_bottom = -33.0
+grow_vertical = 0
+texture = ExtResource("6_q0jy5")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MainMenu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -197.0
+offset_right = 213.0
+offset_bottom = -69.0
+grow_vertical = 0
+alignment = 2
+
+[node name="Button4" type="Button" parent="UI/MainMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = " Play"
+icon = ExtResource("9_bjejk")
+flat = true
+alignment = 0
+
+[node name="Button1" type="Button" parent="UI/MainMenu/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = " Connect"
+icon = ExtResource("9_bjejk")
+flat = true
+alignment = 0
+
+[node name="Button5" type="Button" parent="UI/MainMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = " Customize"
+icon = ExtResource("10_qqi1s")
+flat = true
+alignment = 0
+
+[node name="Button2" type="Button" parent="UI/MainMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = " Settings"
+icon = ExtResource("11_kfdd1")
+flat = true
+alignment = 0
+
+[node name="Button3" type="Button" parent="UI/MainMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = " Quit"
+icon = ExtResource("12_bvo12")
+flat = true
+alignment = 0
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="UI/MainMenu"]
+stream = ExtResource("9_mb52i")
+script = ExtResource("10_tt1q6")
+
+[node name="NewRoomDialog" type="Window" parent="UI"]
+initial_position = 2
+title = "New Room"
+size = Vector2i(435, 289)
+visible = false
+extend_to_title = true
+min_size = Vector2i(435, 289)
+max_size = Vector2i(435, 289)
+
+[node name="NewRoom" parent="UI/NewRoomDialog" instance=ExtResource("9_lb0pj")]
+
+[node name="UserFileDialog" type="FileDialog" parent="UI"]
+initial_position = 2
+title = "Open a File"
+size = Vector2i(335, 300)
+min_size = Vector2i(335, 300)
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.map")
+show_hidden_files = true
+
+[node name="ConnectDialog" type="Window" parent="UI"]
+initial_position = 2
+title = "Connect"
+size = Vector2i(410, 287)
+visible = false
+min_size = Vector2i(410, 287)
+max_size = Vector2i(410, 287)
+script = ExtResource("9_y4502")
+
+[node name="Connect" parent="UI/ConnectDialog" instance=ExtResource("10_sl8b6")]
+
+[node name="SettingsDialog" parent="UI" node_paths=PackedStringArray("ui") instance=ExtResource("11_aiwch")]
+initial_position = 1
+title = "Settings"
+visible = false
+unresizable = false
+ui = NodePath("..")
+
+[node name="CharacterWindow" type="Window" parent="UI"]
+own_world_3d = true
+size = Vector2i(475, 275)
+visible = false
+min_size = Vector2i(475, 275)
+
+[node name="CharacterCreator" parent="UI/CharacterWindow" instance=ExtResource("12_1y7j4")]
+
+[node name="AcceptDialog1" type="AcceptDialog" parent="UI"]
+size = Vector2i(253, 109)
+dialog_text = "Online multiplayer is currently disabled."
+dialog_autowrap = true
+
+[node name="AcceptDialog2" type="AcceptDialog" parent="UI"]
+size = Vector2i(400, 161)
+dialog_text = "Sunaba is stil under active development and what you see is not representative of the final product. As such, compatibility may change between versions."
+dialog_autowrap = true
+
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer2/Button1" to="UI" method="Unpause"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer2/Button2" to="." method="Reload"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer2/Button5" to="UI" method="OnCustomizeButtonPressed"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer2/Button3" to="UI" method="OnSettingsButtonPressed"]
+[connection signal="pressed" from="UI/PauseMenu/VBoxContainer2/Button4" to="." method="Quit"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Button4" to="UI" method="OnCreateButtonPressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Button1" to="UI" method="OnConnectButtonPressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Button5" to="UI" method="OnCustomizeButtonPressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Button2" to="UI" method="OnSettingsButtonPressed"]
+[connection signal="pressed" from="UI/MainMenu/VBoxContainer/Button3" to="." method="Quit"]
+[connection signal="close_requested" from="UI/NewRoomDialog" to="UI" method="OnNewRoomDialogCloseRequested"]
+[connection signal="pressed" from="UI/NewRoomDialog/NewRoom/MapPath/Button" to="UI" method="OnFileButtonPressed"]
+[connection signal="pressed" from="UI/NewRoomDialog/NewRoom/CreateRoomButton" to="." method="CreateRoom"]
+[connection signal="close_requested" from="UI/UserFileDialog" to="UI" method="_on_file_dialog_close_requested"]
+[connection signal="file_selected" from="UI/UserFileDialog" to="UI" method="OnFileSelected"]
+[connection signal="close_requested" from="UI/ConnectDialog" to="UI" method="OnConnectDialogCloseRequested"]
+[connection signal="text_changed" from="UI/ConnectDialog/Connect/TabBar/TabContainer/Online/LineEdit" to="." method="_on_address_changed"]
+[connection signal="pressed" from="UI/ConnectDialog/Connect/TabBar/TabContainer/Online/ConnectButton" to="UI/ConnectDialog" method="Connect"]
+[connection signal="mouse_entered" from="UI/SettingsDialog" to="World" method="on_mouse_entered"]
+[connection signal="mouse_exited" from="UI/SettingsDialog" to="World" method="on_mouse_exited"]
+[connection signal="close_requested" from="UI/CharacterWindow" to="UI" method="OnCharacterWindowCloseRequested"]
+
+[editable path="UI/NewRoomDialog/NewRoom"]
+[editable path="UI/ConnectDialog/Connect"]

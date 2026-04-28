@@ -1,0 +1,4 @@
+[gd_resource type="SystemFont" format=3 uid="uid://dca7seoyu4mff"]
+
+[resource]
+font_names = PackedStringArray("Segoe UI", "Lucida Sans", "Noto Sans", "DejaVu Sans", "Tahoma", "Sans-Serif")

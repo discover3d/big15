@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkuo7n8bqx5vc"]
+
+[ext_resource type="Script" path="res://tools/Tool.cs" id="1_ri0us"]
+[ext_resource type="AudioStream" uid="uid://bbc84qkmlxduf" path="res://assets/audio/paintball.ogg" id="2_fyyco"]
+[ext_resource type="PackedScene" uid="uid://c726b88n6akyi" path="res://tools/meshes/spray_gun_mesh.tscn" id="3_hjvei"]
+
+[node name="SprayGun" type="Node3D"]
+script = ExtResource("1_ri0us")
+damage = 0
+maxAmmo = 9999
+toolType = "Spray"
+toolObjectPath = "res://entities/tl_spraygun.tscn"
+decalPath = "res://tools/decals/paint_decal.tscn"
+showCounter = false
+
+[node name="WeaponSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_fyyco")
+bus = &"Sound"
+
+[node name="GunMesh" parent="." instance=ExtResource("3_hjvei")]
+
+[node name="Muzzle" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.126623, -0.473867)
